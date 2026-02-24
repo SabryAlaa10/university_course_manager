@@ -1,0 +1,8 @@
+streamlit
+streamlit-lottie
+pandas
+passlib
+streamlit-option-menu
+lxml
+pillow
+python-magic-bin
