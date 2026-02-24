@@ -5,4 +5,5 @@ passlib
 streamlit-option-menu
 lxml
 pillow
+plotly
 
