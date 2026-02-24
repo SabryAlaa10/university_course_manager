@@ -7,6 +7,8 @@ import auth
 import file_manager as fm
 import utils
 from streamlit_lottie import st_lottie
+import urllib.request
+import urllib.error
 
 # Page Configuration
 st.set_page_config(
@@ -249,14 +251,31 @@ elif selected == "My Subjects":
                         with col_f2:
                             st.write("") # Spacer
                             st.write("")
-                            with open(f[4], "rb") as file_bytes:
-                                st.download_button(
-                                    label="Download",
-                                    data=file_bytes,
-                                    file_name=f[2],
-                                    key=f"dl_{f[0]}",
-                                    use_container_width=True
-                                )
+                                file_path = f[4]
+                                if os.path.exists(file_path):
+                                    with open(file_path, "rb") as file_bytes:
+                                        st.download_button(
+                                            label="Download",
+                                            data=file_bytes,
+                                            file_name=f[2],
+                                            key=f"dl_{f[0]}",
+                                            use_container_width=True
+                                        )
+                                else:
+                                    # Fallback: try to fetch file from GitHub raw (repository must be public)
+                                    try:
+                                        raw_url = f"https://raw.githubusercontent.com/SabryAlaa10/university_course_manager/main/{file_path.replace('\\\\','/') }"
+                                        resp = urllib.request.urlopen(raw_url)
+                                        data = resp.read()
+                                        st.download_button(
+                                            label="Download (from GitHub)",
+                                            data=data,
+                                            file_name=f[2],
+                                            key=f"dl_{f[0]}",
+                                            use_container_width=True
+                                        )
+                                    except Exception:
+                                        st.error("File not found on server. Re-upload the resource or contact the admin.")
                         with col_f3:
                             st.write("")
                             st.write("")
