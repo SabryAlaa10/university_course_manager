@@ -5,4 +5,4 @@ passlib
 streamlit-option-menu
 lxml
 pillow
-python-magic-bin
+
